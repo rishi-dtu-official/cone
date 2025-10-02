@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  --background-dark: #050510;
+  --foreground-dark: #e2e8f0;
+  --muted-dark: #94a3b8;
+  --accent-dark: #818cf8;
+  --accent-soft-dark: rgba(129, 140, 248, 0.12);
+  --border-dark: rgba(148, 163, 184, 0.12);
+  --card-dark: rgba(15, 23, 42, 0.65);
+  --grid-line-dark: rgba(148, 163, 184, 0.06);
+  --gradient-top-dark: rgba(99, 102, 241, 0.18);
+  --gradient-bottom-dark: rgba(236, 72, 153, 0.1);
+  --surface-glass-dark: rgba(15, 23, 42, 0.55);
+  --surface-soft-dark: rgba(148, 163, 184, 0.08);
+  --selection-bg-dark: rgba(129, 140, 248, 0.35);
+  --selection-fg-dark: #ffffff;
+  --shadow-strong-dark: rgba(15, 23, 42, 0.45);
+
+  --background-light: #f8fafc;
+  --foreground-light: #0f172a;
+  --muted-light: #475569;
+  --accent-light: #4f46e5;
+  --accent-soft-light: rgba(79, 70, 229, 0.12);
+  --border-light: rgba(148, 163, 184, 0.2);
+  --card-light: rgba(255, 255, 255, 0.78);
+  --grid-line-light: rgba(99, 102, 241, 0.08);
+  --gradient-top-light: rgba(79, 70, 229, 0.18);
+  --gradient-bottom-light: rgba(236, 72, 153, 0.12);
+  --surface-glass-light: rgba(255, 255, 255, 0.82);
+  --surface-soft-light: rgba(148, 163, 184, 0.12);
+  --selection-bg-light: rgba(99, 102, 241, 0.25);
+  --selection-fg-light: #0f172a;
+  --shadow-strong-light: rgba(15, 23, 42, 0.14);
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: var(--background-dark);
+  --foreground: var(--foreground-dark);
+  --muted: var(--muted-dark);
+  --accent: var(--accent-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --border: var(--border-dark);
+  --card: var(--card-dark);
+  --grid-line: var(--grid-line-dark);
+  --gradient-top: var(--gradient-top-dark);
+  --gradient-bottom: var(--gradient-bottom-dark);
+  --surface-glass: var(--surface-glass-dark);
+  --surface-soft: var(--surface-soft-dark);
+  --selection-bg: var(--selection-bg-dark);
+  --selection-foreground: var(--selection-fg-dark);
+  --shadow-strong: var(--shadow-strong-dark);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: var(--background-light);
+  --foreground: var(--foreground-light);
+  --muted: var(--muted-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --border: var(--border-light);
+  --card: var(--card-light);
+  --grid-line: var(--grid-line-light);
+  --gradient-top: var(--gradient-top-light);
+  --gradient-bottom: var(--gradient-bottom-light);
+  --surface-glass: var(--surface-glass-light);
+  --surface-soft: var(--surface-soft-light);
+  --selection-bg: var(--selection-bg-light);
+  --selection-foreground: var(--selection-fg-light);
+  --shadow-strong: var(--shadow-strong-light);
+}
+
+body {
+  background: radial-gradient(circle at top, var(--gradient-top), transparent 45%),
+    radial-gradient(circle at bottom, var(--gradient-bottom), transparent 40%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-foreground);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .section-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .glass-panel {
+    background-color: var(--surface-glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(24px);
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(
+        var(--grid-line) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        var(--grid-line) 1px,
+        transparent 1px
+      );
+    background-size: 80px 80px;
+    background-position: center;
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(120deg, #818cf8 0%, #38bdf8 50%, #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .animate-marquee {
+    animation: marquee 24s linear infinite;
+  }
+
+  .glow-orb {
+    animation: pulse-glow 8s ease-in-out infinite;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .glow-orb {
+      animation: none;
+    }
+  }
+}
+
+:root[data-theme="light"] .text-white {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .text-slate-200 {
+  color: #1f2937;
+}
+
+:root[data-theme="light"] .text-slate-300 {
+  color: #334155;
+}
+
+:root[data-theme="light"] .text-slate-400 {
+  color: #475569;
+}
+
+:root[data-theme="light"] .text-slate-500 {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .border-white\/5 {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+:root[data-theme="light"] .border-white\/10 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+:root[data-theme="light"] .border-white\/20 {
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+:root[data-theme="light"] .border-white\/30 {
+  border-color: rgba(79, 70, 229, 0.28);
+}
+
+:root[data-theme="light"] .border-white\/40 {
+  border-color: rgba(79, 70, 229, 0.32);
+}
+
+:root[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .bg-white\/70 {
+  background-color: rgba(79, 70, 229, 0.35);
+}
+
+:root[data-theme="light"] .bg-black\/30 {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .bg-black\/40 {
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .bg-black\/60 {
+  background-color: rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="light"] .bg-white {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .text-background {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .bg-slate-950\/70 {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="light"] .bg-slate-950\/90 {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
